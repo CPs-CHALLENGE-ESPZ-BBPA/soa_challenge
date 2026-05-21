@@ -1,0 +1,44 @@
+@if (loading()) {
+  <div class="spinner-container">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+} @else if (vehicle(); as v) {
+  <div class="detail-header">
+    <a mat-icon-button routerLink="/vehicles" matTooltip="Voltar">
+      <mat-icon>arrow_back</mat-icon>
+    </a>
+    <h1>{{ v.make }} {{ v.model }} ({{ v.vehicleYear }})</h1>
+    <a mat-flat-button color="primary" [routerLink]="['/vehicles', v.vin, 'edit']">
+      <mat-icon>edit</mat-icon> Editar
+    </a>
+  </div>
+
+  <mat-card class="detail-card">
+    <mat-card-content>
+      <div class="detail-row">
+        <span class="label">VIN</span>
+        <span class="value">{{ v.vin }}</span>
+      </div>
+      <mat-divider></mat-divider>
+      <div class="detail-row">
+        <span class="label">Marca</span>
+        <span class="value">{{ v.make }}</span>
+      </div>
+      <mat-divider></mat-divider>
+      <div class="detail-row">
+        <span class="label">Modelo</span>
+        <span class="value">{{ v.model }}</span>
+      </div>
+      <mat-divider></mat-divider>
+      <div class="detail-row">
+        <span class="label">Ano</span>
+        <span class="value">{{ v.vehicleYear }}</span>
+      </div>
+      <mat-divider></mat-divider>
+      <div class="detail-row">
+        <span class="label">Quilometragem Atual</span>
+        <span class="value">{{ v.currentMileage | number: '1.0-0' }} km</span>
+      </div>
+    </mat-card-content>
+  </mat-card>
+}

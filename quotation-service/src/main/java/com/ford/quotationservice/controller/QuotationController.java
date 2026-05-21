@@ -8,6 +8,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/quotes")
 @RequiredArgsConstructor
@@ -15,6 +17,12 @@ import org.springframework.web.bind.annotation.*;
 public class QuotationController {
 
     private final QuoteService service;
+
+    @Operation(summary = "Lista todos os orçamentos")
+    @GetMapping
+    public List<Quote> findAll() {
+        return service.findAll();
+    }
 
     @Operation(summary = "Gera um novo orçamento validando o VIN no vehicle-service")
     @PostMapping

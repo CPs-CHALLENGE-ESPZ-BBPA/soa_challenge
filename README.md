@@ -64,12 +64,14 @@ O sistema foi desenhado seguindo os princípios de **Microservices/SOA**, garant
 * **Banco de Dados:** H2 Database (In-memory) / PostgreSQL
 * **Migrações:** Flyway
 * **Tratamento de Erros:** Global Exception Handler com Status Codes HTTP padronizados.
+* **Frontend:** Angular 21 + Angular Material (pasta `ford-ui/`)
 
 ## 🚀 Como Executar o Projeto
 
 ### Pré-requisitos
 * Java 17 ou superior.
 * Maven instalado.
+* Node.js 18+ e npm (para o frontend Angular).
 
 ### Forma recomendada (script automático)
 
@@ -79,7 +81,7 @@ Na raiz do projeto, execute:
 ./start-projects.sh
 ```
 
-O script inicia os dois serviços, aguarda até estarem prontos e exibe os links. Logs ficam salvos em `logs/`.
+O script inicia os três serviços (backends + Angular UI), aguarda até os backends estarem prontos e exibe os links. Logs ficam salvos em `logs/`.
 
 ### Forma manual
 
@@ -93,7 +95,48 @@ O script inicia os dois serviços, aguarda até estarem prontos e exibe os links
 2. Execute o comando: `mvn spring-boot:run`
 3. Swagger disponível em: `http://localhost:8082/swagger-ui/index.html`
 
+### Passo 3: Iniciar a Interface Angular (Porta 4200)
+1. Navegue até a pasta `ford-ui`.
+2. Instale as dependências (apenas na primeira vez): `npm install`
+3. Execute o servidor de desenvolvimento: `npm start`
+4. Acesse a UI em: `http://localhost:4200`
+
+> O servidor de desenvolvimento usa um proxy reverso que roteia automaticamente as chamadas de API para os microserviços corretos, sem necessidade de configuração adicional de CORS.
+
 ## 🧪 Roteiro de Testes para a Faculdade (Exemplo de Fluxo SOA)
+
+### Teste automatizado via script (recomendado)
+
+Com os serviços já em execução, rode na raiz do projeto:
+
+```bash
+# Linux/Mac
+./test-application.sh
+
+# Windows
+test-application.bat
+```
+
+O script executa **17 passos** em sequência, exibindo cada requisição, a resposta da API e um resumo final de passou/falhou:
+
+| Passo | O que é testado |
+|---|---|
+| 0 | Conectividade com ambos os serviços |
+| 1 | Listagem inicial de veículos |
+| 2 | Cadastro de novo veículo |
+| 3 | Consulta por VIN |
+| 4–5 | Edição e confirmação de quilometragem |
+| 6–7 | Remoção e erro 404 esperado |
+| 8 | Re-cadastro do veículo |
+| 9–11 | Criação e listagem de orçamentos (dois tipos) |
+| 12–13 | Atualização de status (APPROVED / EXPIRED) |
+| 14 | Remoção de orçamento |
+| 15 | Validação SOA: VIN inválido recusado com 404 |
+| 16–17 | Estado final do sistema |
+
+> **Pré-requisito:** execute `./start-projects.sh` (ou `.bat`) primeiro e aguarde todos os serviços subirem antes de rodar o script de testes.
+
+### Teste manual via Swagger
 
 1.  **Consulta de Veículo Existente:**
     *   No Swagger do `vehicle-service`, execute `GET /api/vehicles`. Você verá o VIN `9BF1234567890ABCD` pré-cadastrado.

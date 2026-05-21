@@ -1,0 +1,52 @@
+<div class="form-container">
+  <h1>Novo Orçamento</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="quote-form">
+    <mat-form-field appearance="outline">
+      <mat-label>VIN do Veículo</mat-label>
+      <input
+        matInput
+        formControlName="vin"
+        placeholder="Digite ou selecione o VIN..."
+        [matAutocomplete]="vinAuto"
+      />
+      <mat-autocomplete #vinAuto="matAutocomplete">
+        @for (v of filteredVehicles(); track v.vin) {
+          <mat-option [value]="v.vin">
+            <strong>{{ v.vin }}</strong> — {{ v.make }} {{ v.model }} ({{ v.vehicleYear }})
+          </mat-option>
+        }
+      </mat-autocomplete>
+      @if (form.get('vin')?.hasError('required')) {
+        <mat-error>VIN é obrigatório.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Tipo de Serviço</mat-label>
+      <mat-select formControlName="serviceName">
+        @for (s of serviceOptions; track s.value) {
+          <mat-option [value]="s.value">{{ s.label }}</mat-option>
+        }
+      </mat-select>
+      @if (form.get('serviceName')?.hasError('required')) {
+        <mat-error>Selecione um serviço.</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="form-actions">
+      <a mat-button routerLink="/quotes">
+        <mat-icon>arrow_back</mat-icon> Cancelar
+      </a>
+      <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid || saving()">
+        @if (saving()) {
+          <mat-spinner diameter="20" style="display:inline-block"></mat-spinner>
+        }
+        @if (!saving()) {
+          <mat-icon>request_quote</mat-icon>
+        }
+        {{ saving() ? '' : 'Gerar Orçamento' }}
+      </button>
+    </div>
+  </form>
+</div>

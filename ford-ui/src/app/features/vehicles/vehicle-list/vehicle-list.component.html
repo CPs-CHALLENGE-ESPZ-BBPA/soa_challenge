@@ -1,0 +1,72 @@
+<div class="page-header">
+  <h1>Veículos</h1>
+  <a mat-flat-button color="primary" routerLink="/vehicles/new">
+    <mat-icon>add</mat-icon> Novo Veículo
+  </a>
+</div>
+
+<mat-form-field appearance="outline" class="filter-field">
+  <mat-label>Filtrar</mat-label>
+  <input
+    matInput
+    [value]="filterText()"
+    (input)="filterText.set($any($event.target).value)"
+    placeholder="Buscar por VIN, marca ou modelo..."
+  />
+  <mat-icon matSuffix>search</mat-icon>
+</mat-form-field>
+
+@if (loading()) {
+  <div class="spinner-container">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+} @else {
+  <table mat-table [dataSource]="filteredVehicles()" class="mat-elevation-z2 full-width">
+    <ng-container matColumnDef="vin">
+      <th mat-header-cell *matHeaderCellDef>VIN</th>
+      <td mat-cell *matCellDef="let v">{{ v.vin }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="make">
+      <th mat-header-cell *matHeaderCellDef>Marca</th>
+      <td mat-cell *matCellDef="let v">{{ v.make }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="model">
+      <th mat-header-cell *matHeaderCellDef>Modelo</th>
+      <td mat-cell *matCellDef="let v">{{ v.model }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="vehicleYear">
+      <th mat-header-cell *matHeaderCellDef>Ano</th>
+      <td mat-cell *matCellDef="let v">{{ v.vehicleYear }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="currentMileage">
+      <th mat-header-cell *matHeaderCellDef>Km Atual</th>
+      <td mat-cell *matCellDef="let v">{{ v.currentMileage | number: '1.0-0' }} km</td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>Ações</th>
+      <td mat-cell *matCellDef="let v">
+        <a mat-icon-button [routerLink]="['/vehicles', v.vin]" matTooltip="Detalhes">
+          <mat-icon>visibility</mat-icon>
+        </a>
+        <a mat-icon-button [routerLink]="['/vehicles', v.vin, 'edit']" matTooltip="Editar">
+          <mat-icon>edit</mat-icon>
+        </a>
+        <button mat-icon-button color="warn" (click)="confirmDelete(v)" matTooltip="Remover">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+
+  @if (filteredVehicles().length === 0) {
+    <p class="empty-msg">Nenhum veículo encontrado.</p>
+  }
+}

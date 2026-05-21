@@ -1,0 +1,65 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
+
+.sidenav-container {
+  height: 100%;
+}
+
+.sidenav {
+  width: 220px;
+  background: #1a237e;
+  color: white;
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 16px 16px;
+    font-size: 16px;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    margin-bottom: 8px;
+
+    .brand-icon {
+      font-size: 28px;
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  .mat-mdc-nav-list .mat-mdc-list-item {
+    color: rgba(255, 255, 255, 0.85);
+
+    mat-icon {
+      color: rgba(255, 255, 255, 0.7);
+    }
+  }
+
+  .active-link {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-radius: 4px;
+    color: white !important;
+
+    mat-icon {
+      color: white !important;
+    }
+  }
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+
+  .toolbar-title {
+    margin-left: 8px;
+    font-weight: 500;
+  }
+}
+
+.content {
+  padding: 24px;
+}

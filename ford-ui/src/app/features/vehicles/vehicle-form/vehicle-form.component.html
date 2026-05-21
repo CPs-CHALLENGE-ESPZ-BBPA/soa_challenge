@@ -1,0 +1,70 @@
+<div class="form-container">
+  <h1>{{ isEdit ? 'Editar Veículo' : 'Novo Veículo' }}</h1>
+
+  @if (loading()) {
+    <div class="spinner-container">
+      <mat-spinner diameter="48"></mat-spinner>
+    </div>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()" class="vehicle-form">
+      <mat-form-field appearance="outline">
+        <mat-label>VIN</mat-label>
+        <input matInput formControlName="vin" placeholder="Ex: 9BF1234567890ABCD" />
+        @if (form.get('vin')?.hasError('required')) {
+          <mat-error>VIN é obrigatório.</mat-error>
+        }
+        @if (form.get('vin')?.hasError('minlength')) {
+          <mat-error>VIN deve ter pelo menos 3 caracteres.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Marca</mat-label>
+        <input matInput formControlName="make" />
+        @if (form.get('make')?.hasError('required')) {
+          <mat-error>Marca é obrigatória.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Modelo</mat-label>
+        <input matInput formControlName="model" placeholder="Ex: Ka, Fiesta, EcoSport" />
+        @if (form.get('model')?.hasError('required')) {
+          <mat-error>Modelo é obrigatório.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Ano</mat-label>
+        <input matInput type="number" formControlName="vehicleYear" />
+        @if (form.get('vehicleYear')?.hasError('min') || form.get('vehicleYear')?.hasError('max')) {
+          <mat-error>Ano deve estar entre 1900 e 2030.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Quilometragem Atual</mat-label>
+        <input matInput type="number" formControlName="currentMileage" />
+        <mat-hint>Em quilômetros</mat-hint>
+        @if (form.get('currentMileage')?.hasError('min')) {
+          <mat-error>Quilometragem não pode ser negativa.</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="form-actions">
+        <a mat-button routerLink="/vehicles">
+          <mat-icon>arrow_back</mat-icon> Cancelar
+        </a>
+        <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid || saving()">
+          @if (saving()) {
+            <mat-spinner diameter="20" style="display:inline-block"></mat-spinner>
+          }
+          @if (!saving()) {
+            <mat-icon>save</mat-icon>
+          }
+          {{ saving() ? '' : (isEdit ? 'Salvar Alterações' : 'Cadastrar') }}
+        </button>
+      </div>
+    </form>
+  }
+</div>

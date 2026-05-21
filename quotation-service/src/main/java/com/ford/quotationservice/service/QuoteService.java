@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -16,6 +17,10 @@ public class QuoteService {
 
     private final QuoteRepository repository;
     private final VehicleClient vehicleClient;
+
+    public List<Quote> findAll() {
+        return repository.findAll();
+    }
 
     public Quote createQuote(String vin, String serviceName) {
         // INTEGRAÇÃO SOA: Chama o vehicle-service
